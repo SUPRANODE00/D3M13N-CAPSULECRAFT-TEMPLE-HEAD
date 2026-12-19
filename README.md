@@ -2,7 +2,7 @@
 
 **CONTINUITY IS EMPOWERED**
 
-![Status](https://img.shields.io/badge/status-v0.1.0-blue) ![Data](https://img.shields.io/badge/data-SIMULATED-gold) ![External actions](https://img.shields.io/badge/external__actions__enabled-false-red)
+![Status](https://img.shields.io/badge/status-v0.2.0-blue) ![Data](https://img.shields.io/badge/data-SIMULATED-gold) ![External actions](https://img.shields.io/badge/external__actions__enabled-false-red)
 
 A browser-only **Dual-State Digital Twin** console: the **Principal State (+)** — Person-as-Node / Node-as-Antenna inside a Radius Sweep — mirrored by the **Representative Agent (−)**, the Temple Head in the subzero/shadow realm. Trade-Craft compartments, the Alife observe → decide → act loop, State-Craft command under a single Master, and the simplified **Backbone Circuitry Generator** empower the whole embodiment.
 
@@ -19,6 +19,7 @@ A browser-only **Dual-State Digital Twin** console: the **Principal State (+)** 
 - **Trade-Craft** — OASS N100 / P300 consent-gated compartments, add / seal / quarantine, in-tab only.
 - **State-Craft, art of the State** — recognises only Erik (R01L 4179 / SELF-4179) as Master; `ARM SEAL RECIPROCATE BRIDGE DETACH RETURN HOLD STOP`; foreknowledge ledger; hash-chained sealed record with verify. `STOP` revokes autonomy.
 - **Backbone Circuitry Generator** — rows −9…0 / 0…+9, infinite stacks `m`, digit towers with tunnels, supplemental binary 0/1, B-codes, alphabet 1–9 empowerment, continuous transmission.
+- **Essential Signal & Format Converter** — adaptive type detection and auto-generated models: Capsulecraft ⇄ developer dialect, B-codes, encodings, coordinate frames, JSON Schema / TypeScript / Python dataclass / DTDL, simulated CRC16 signal frame. In-page panel plus [`converter/signal_format_converter.py`](converter/signal_format_converter.py); guide in [docs/CONVERTER.md](docs/CONVERTER.md).
 - **Student Module 1** — foundations lab check; full module in [docs/STUDENT-MODULE-1.md](docs/STUDENT-MODULE-1.md).
 - **Export + self-test** — JSON packet with copy/select fallback; in-page PASS/FAIL self-test.
 
@@ -64,6 +65,25 @@ Full specification: [docs/SPEC.md](docs/SPEC.md).
 - “Infinite” = unbounded addressing with bounded compute/render; model accounting only, no infinite-energy claim.
 
 Tests: `node --test tests/backbone.test.mjs`
+
+## Essential Signal & Format Converter
+
+Adaptive type models auto-generator: detect the type of a concept or value,
+convert between Capsulecraft symbolic dialect and architectural developer
+dialect, and auto-generate every format binding from one input.
+
+```bash
+python3 converter/signal_format_converter.py "Temple Head"
+python3 converter/signal_format_converter.py "CONTINUITY" --format bcode
+python3 converter/signal_format_converter.py --format json -- -9
+python3 -m unittest tests.test_converter -v
+```
+
+Formats: JSON Schema sketch, TypeScript interface, Python dataclass, DTDL
+sketch, backbone B-code sequence, binary/hex/base64/Unicode encodings, and a
+simulated signal frame (header/payload/CRC16, carrier SIMULATED,
+`connection_verified=false`). Blank or unknown input fails closed — values are
+never guessed. Full guide: [docs/CONVERTER.md](docs/CONVERTER.md).
 
 ## Student module
 

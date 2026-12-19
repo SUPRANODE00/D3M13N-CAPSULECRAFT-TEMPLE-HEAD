@@ -89,6 +89,19 @@ table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid var(--li
 <pre id="alphaOut">Select a letter: A=1 … Z=26, backbone digit = digital root 1–9, each letter owns a 1–9 tower row.</pre>
 </section>
 
+<section><h2>ESSENTIAL SIGNAL &amp; FORMAT CONVERTER — ADAPTIVE TYPE MODELS</h2>
+<p class="sub">Dialect conversion of symbolic concepts, adaptive type detection, auto-generated formats. Simulated, in-tab only; blank/unknown fails closed, never guessed. Full reference: <code>converter/signal_format_converter.py</code>.</p>
+<label>Concept / value<input id="convIn" placeholder="e.g. Temple Head, CONTINUITY, -9, {&quot;a&quot;:1}"></label>
+<label>Format<select id="convFmt">
+<option value="dialect">Dialect (Capsulecraft → developer)</option>
+<option value="bcode">B-code sequence</option>
+<option value="encodings">Binary / hex / Unicode</option>
+<option value="json">JSON pretty / model sketch</option>
+<option value="all">All formats</option></select></label>
+<button id="convBtn">Convert</button><button id="convCopy">Copy output</button>
+<textarea class="out" id="convOut" rows="7" aria-label="Converter output"></textarea>
+</section>
+
 <div class="grid">
 <section><h2>STUDENT MODULE 1 — LAB</h2>
 <p>Q: Which state is the single writer of authoritative state?</p>
@@ -197,6 +210,66 @@ $("wordBtn").onclick=()=>{const w=($("wordIn").value||"").toUpperCase().replace(
 if(!w){$("alphaOut").textContent="Enter a word (letters A-Z) first.";return}
 const off=+$("bbOffset").value||0;
 $("alphaOut").textContent=w+" -> "+w.split("").map((ch,i)=>"B·"+ch+letterDigit(ch)+"·1·m"+(off+i)).join("  ")+"\nDigital-root sum: "+digitalRoot(w.split("").reduce((a,ch)=>a+letterDigit(ch),0))};
+/* Essential Signal & Format Converter (JS subset of converter/signal_format_converter.py) */
+const DIALECT={"temple head":"twin root node / projection host",
+"principal state":"source-of-truth physical twin / authoritative state",
+"representative agent":"shadow twin / mirrored replica (read-model)",
+"person-as-node":"edge identity / actor node","node-as-antenna":"edge gateway / sensor hub endpoint",
+"bind point":"binding / attachment transform","projecting plane":"render plane / spatial anchor plane",
+"radius sweep":"geofence radius query / spatial filter","origin lock":"coordinate-frame registration / anchor lock",
+"zenith-axis":"up axis (+Z) / zenith reference axis","union of opposites":"anti-phase (+/-) bidirectional sync pair",
+"inverted polarity":"anti-phase replica polarity","compartment injunction":"compartment isolation policy / deny-by-default boundary",
+"consent gate":"consent check at ingest / fail-closed permission gate","witness":"observer / event-sourced audit replica",
+"medium":"transport / message bus / exchange medium","original universe bubble":"isolated simulation namespace / sandbox world",
+"backbone":"signed-digit addressing backbone / continuity bus","tower":"vertical digit column across stack levels",
+"tunnel":"vertical continuity channel through a digit tower","stack m":"unbounded stack-level addressing (finite render window)",
+"trade-craft":"secrets management + compartmentalised access control + audit",
+"alife":"agent-based model / sense-plan-act control loop",
+"state-craft":"command authority + policy engine + hash-chained audit ledger",
+"exchange server cloud":"message broker / IoT hub / event hub pattern",
+"neural complex network":"graph embedding layer anchored at origin",
+"pentasensory":"five-channel sensor fusion input","subzero":"shadow deployment / dark replica environment",
+"kabala":"Tree of Life model mapped to backbone digit towers",
+"sacred geometry":"parametric geometry figures bound to digit towers",
+"signal frame":"simulated packet frame (header/payload/CRC16, no live carrier)",
+"kether":"sephirah 1 (ingress root) on digit tower 1","malkuth":"sephirah 10 (manifestation) on digit tower 1",
+"github actions":"CI/CD workflow automation","pages":"static site hosting from branch or Actions",
+"discussions":"community Q&A / sponsor and collaboration threads","releases":"tagged release packages with assets"};
+function convDialect(text){const key=text.trim().toLowerCase().replace(/\s+/g," ");
+if(DIALECT[key])return{matched:true,capsulecraft:key,developer:DIALECT[key]};
+const contained=Object.keys(DIALECT).filter(k=>key.includes(k)).sort((a,b)=>b.length-a.length)[0];
+if(contained)return{matched:true,capsulecraft:contained,developer:DIALECT[contained],partial_phrase_match:true};
+for(const[k,v]of Object.entries(DIALECT))if(v.toLowerCase()===key)return{matched:true,capsulecraft:k,developer:v,direction:"developer_to_capsulecraft"};
+return{matched:false,capsulecraft:key,developer:null,note:"no dialect mapping; unresolved, never guessed"}}
+function convModel(text){const t=text.trim();if(!t)throw new Error("blank input: fail closed");
+let type="word",bcodes=[],detail={};
+if(/^[+-]?[0-9]$/.test(t)){const d=parseInt(t,10);type="signed_digit";bcodes=[bcode(d,0)];detail={value:d,bit:bitFor(d),fold_pair:-d}}
+else if(t[0]==="{"||t[0]==="["){type="json";detail={parsed:JSON.parse(t)}}
+else if(/^[A-Za-z]$/.test(t)){type="letter";bcodes=wordBcodes(t)}
+else if(/^[A-Za-z][A-Za-z' /()+-]*$/.test(t)){const key=t.toLowerCase();
+type=DIALECT[key]||Object.keys(DIALECT).some(k=>key.includes(k))?"symbolic_phrase":(t.includes(" ")?"symbolic_phrase":"word");
+bcodes=wordBcodes(t)}
+else throw new Error("unknown input type, failing closed: "+t);
+const bytes=new TextEncoder().encode(t);
+return{concept:t,adaptive_type:type,data_state:"SIMULATED",external_actions_enabled:false,
+dialect:convDialect(t),detail,bcodes,
+encodings:{utf8_hex:[...bytes].map(b=>b.toString(16).padStart(2,"0")).join(""),
+binary:[...bytes].map(b=>b.toString(2).padStart(8,"0")).join(" "),
+unicode_codepoints:[...t].map(c=>"U+"+c.codePointAt(0).toString(16).toUpperCase().padStart(4,"0"))}}}
+function wordBcodes(w){const letters=w.toUpperCase().replace(/[^A-Z]/g,"").split("");
+if(!letters.length)throw new Error("word contains no letters A-Z");
+return letters.map((ch,i)=>"B·"+ch+letterDigit(ch)+"·1·m"+i)}
+$("convBtn").onclick=()=>{try{const m=convModel($("convIn").value),fmt=$("convFmt").value;
+$("convOut").value=fmt==="dialect"?JSON.stringify(m.dialect,null,2):
+fmt==="bcode"?(m.bcodes.join("\n")||"no B-code for this type"):
+fmt==="encodings"?JSON.stringify(m.encodings,null,2):
+fmt==="json"?JSON.stringify({concept:m.concept,adaptive_type:m.adaptive_type,data_state:m.data_state,
+external_actions_enabled:false,developer_dialect:m.dialect.developer,bcodes:m.bcodes,detail:m.detail},null,2):
+JSON.stringify(m,null,2);
+status("Converted ("+m.adaptive_type+"): "+m.concept)}catch(e){$("convOut").value="error: "+e.message;status("Converter fail-closed: "+e.message)}};
+$("convCopy").onclick=async()=>{if(!$("convOut").value)$("convBtn").click();
+try{await navigator.clipboard.writeText($("convOut").value);status("Converter output copied.")}
+catch(e){$("convOut").select();status("Clipboard unavailable — converter output selected for manual copy.")}};
 $("quizBtn").onclick=()=>{$("quizOut").textContent=$("quiz").value==="plus"?
 "Correct: Principal State (+) is the single writer; Representative Agent (-) mirrors.":
 "Not yet: Principal State (+) writes, Representative Agent (-) mirrors. Try again."};
@@ -219,7 +292,11 @@ const checks=[["alife tick advanced",tick===before+1],["row bounds -9..+9",ROW[0
 ["B-codes unique across stacks",codes.size===95],["alphabet roots A=1 Z=8",letterDigit("A")===1&&letterDigit("Z")===8],
 ["spherical zenith theta 0",Math.abs(spherical(0,0,1.778).theta)<1e-9],
 ["export JSON valid",!!JSON.parse($("exportOut").value)],["hash chain present",chain.length>0],
-["external actions off",packet().external_actions_enabled===false]];
+["external actions off",packet().external_actions_enabled===false],
+["converter dialect Temple Head",convDialect("Temple Head").developer.includes("twin root node")],
+["converter word B-codes",wordBcodes("AZ").join(" ")==="B·A1·1·m0 B·Z8·1·m1"],
+["converter signed digit",convModel("-9").bcodes[0]==="B-9·0·m0·T0"],
+["converter blank fails closed",(()=>{try{convModel("  ");return false}catch(e){return true}})()]];
 $("selfOut").textContent=checks.map(c=>(c[1]?"PASS ":"FAIL ")+c[0]).join("\n")+
 "\n"+checks.filter(c=>c[1]).length+"/"+checks.length+" PASS"};
 renderBackbone();renderState();
