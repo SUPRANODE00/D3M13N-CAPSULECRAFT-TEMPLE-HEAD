@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>D3M13N ✴ CAPSULECRAFT — Temple Head · Dual-State Digital Twin</title>
+<meta name="description" content="Temple Head dual-state digital twin console: Trade-Craft, Alife, State-Craft and backbone circuitry generator. Simulated, in-tab only.">
+<style>
+:root{--bg:#050914;--panel:#0b1428;--line:#1e3a5f;--cyan:#7fe7ff;--gold:#ffcf87;--red:#ff7a90;--txt:#e8f4ff;--mut:#9db8d6}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(1000px 600px at 50% -10%,#12305e,var(--bg));color:var(--txt);font:16px/1.5 system-ui,sans-serif}
+main{max-width:1120px;margin:auto;padding:20px}h1{letter-spacing:.07em;color:var(--cyan);margin:.2em 0}h2{color:var(--gold);font-size:1.05rem;letter-spacing:.05em}
+.sub{color:var(--mut)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:14px}
+section{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0}
+button{background:#12325e;color:var(--txt);border:1px solid var(--cyan);border-radius:999px;padding:8px 14px;margin:3px;cursor:pointer}
+button:hover{background:#1a4480}button.stop{border-color:var(--red);color:var(--red)}
+input,select,textarea{background:#071022;color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:8px;margin:3px;width:100%}
+label{color:var(--mut);font-size:.92rem;display:block}pre,textarea.out{white-space:pre-wrap;word-break:break-word;background:#040a18;border:1px solid var(--line);border-radius:10px;padding:10px;min-height:64px;width:100%}
+canvas{width:100%;height:auto;background:#030712;border:1px solid var(--line);border-radius:12px}
+.badge{display:inline-block;border:1px solid var(--gold);color:var(--gold);border-radius:999px;padding:2px 10px;margin:2px;font-size:.85rem}
+table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid var(--line);padding:6px;text-align:left}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.bb{display:grid;gap:2px;font:12px ui-monospace,monospace;text-align:center}
+.bb .cell{border:1px solid var(--line);border-radius:4px;padding:3px 0;position:relative}
+.bb .cell::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:rgba(127,231,255,.35)}
+.bb .neg{color:#b7c9ff}.bb .pos{color:var(--gold)}.bb .zero{color:var(--cyan);border-color:var(--cyan)}
+.bb .lit{background:#1a4480;outline:2px solid var(--gold)}
+.alpha{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:4px}
+.alpha button{border-radius:8px;padding:6px 2px;font:13px ui-monospace,monospace}
+</style></head><body><main>
+<p class="sub">Erik Ivan Rivera, DBA D3M13N 𖤐 CAPSULECRAFT</p>
+<h1>D3M13N ✴ CAPSULECRAFT</h1>
+<p><strong>CONTINUITY IS EMPOWERED</strong> — Temple Head · Dual-State Digital Twin · Trade-Craft · Alife · State-Craft, the art of the State · Backbone Circuitry Generator.</p>
+<p><span class="badge">SIMULATED</span><span class="badge">IN-TAB ONLY</span><span class="badge">external_actions_enabled=false</span><span class="badge">Master: Erik · R01L 4179 / SELF-4179</span></p>
+<p id="status" role="status" aria-live="polite">Status: HOLD. Consent not granted. Nothing sent or stored.</p>
+
+<section><h2>PROJECTING PLANE — TEMPLE / HEAD</h2>
+<canvas id="scene" width="1000" height="340" aria-label="Simulated projecting plane with Temple Head, bind points and radius sweep"></canvas>
+<label>Radius Sweep (m): <span id="radiusVal">500</span><input id="radius" type="range" min="50" max="1000" value="500"></label>
+<button id="consentBtn">Grant consent (in-tab)</button><button id="withdrawBtn">Withdraw consent &amp; purge</button>
+</section>
+
+<div class="grid">
+<section><h2>DUAL-STATE TABLE</h2><table>
+<tr><th></th><th>Principal State (+)</th><th>Representative Agent (−)</th></tr>
+<tr><td>Role</td><td>Physical reference / source of truth</td><td>Synchronized virtual mirror / shadow twin</td></tr>
+<tr><td>Node</td><td>Person-as-Node · Node-as-Antenna</td><td>Temple Head · Agent Module</td></tr>
+<tr><td>Realm</td><td>Physical Earth, Radius Sweep</td><td>Subzero / Shadow Realm</td></tr>
+<tr><td>Sync</td><td colspan="2" id="syncState">HELD — awaiting Alife tick</td></tr></table>
+<p>Sub-assets: Imprinting · Identity Core · Behavioral Model · Witness Model · Medium · Original Universe Bubble</p></section>
+
+<section><h2>ALIFE — OBSERVE → DECIDE → ACT</h2>
+<p><code>S_t = f(NCN_t, Origin_t)</code> · Cartesian (X,Y,Z) ↔ Spherical (r,θ,φ) · Z = zenith-axis</p>
+<label>X (m)<input id="cx" type="number" value="0"></label>
+<label>Y (m)<input id="cy" type="number" value="0"></label>
+<label>Z zenith (m)<input id="cz" type="number" value="1.778" step="0.001"></label>
+<button id="convertBtn">Convert to spherical</button><button id="tickBtn">Alife tick</button><button id="runBtn">Run loop</button>
+<pre id="alifeOut">Alife: idle. Bot fleet: 6 simulated agents, population held.</pre></section>
+
+<section><h2>PENTASENSORY STREAMS (SIMULATED)</h2>
+<pre id="streams">S1–S5: DISABLED until consent. EP/DICOM-labelled stream is synthetic schema only — no PHI.</pre>
+<button id="streamsBtn">Sample five streams</button></section>
+
+<section><h2>TRADE-CRAFT — COMPARTMENTS</h2>
+<p class="sub">Consent-gated, in-tab only. No real credentials or identifiers. Labels are handling intention, not classification or clearance.</p>
+<label>Title<input id="tcTitle" placeholder="Symbolic entry title"></label>
+<label>Compartment<select id="tcComp"><option>OASS N100</option><option>OASS P300</option></select></label>
+<label>Symbolic variable<input id="tcVar" placeholder="e.g. CAPSULE-01"></label>
+<button id="tcAdd">Add entry</button><button id="tcSeal">Seal compartment</button><button id="tcQuar">Quarantine compartment</button>
+<pre id="tcOut">Trade-Craft: hidden until consent.</pre></section>
+
+<section><h2>STATE-CRAFT — ART OF THE STATE</h2>
+<p class="sub">Recognises only Erik as Master, commands only from him in this tab. STOP revokes autonomy.</p>
+<div id="cmds"></div>
+<label>Foreknowledge ledger entry<input id="fkText" placeholder="Threat / impact point / encroachment pattern"></label>
+<label>Pole<select id="fkPole"><option>Ingress</option><option>Egress</option><option>Equilibrium</option></select></label>
+<button id="fkAdd">Add to ledger</button><button id="verifyBtn">Verify sealed record</button>
+<pre id="stateOut">Sealed record: genesis. Chain length 0.</pre></section>
+</div>
+
+<section><h2>BACKBONE CIRCUITRY GENERATOR — CONTINUITY MODULE</h2>
+<p>Rows <strong>−9…0</strong> and <strong>0…+9</strong> share the ZERO-ADAPTIVE 0. Each digit is a tower stacked by level <strong>m</strong> (unbounded addressing, finite render window) with a tunnel through its centre. Supplemental binary bit: <strong>0</strong> negative/zero side, <strong>1</strong> positive, <strong>0/1</strong> at zero. Infinite = unbounded addressing, model accounting only — no infinite-energy claim.</p>
+<label>Stack window (levels shown)<input id="bbWindow" type="number" min="1" max="12" value="4"></label>
+<label>Base stack level m offset<input id="bbOffset" type="number" min="0" value="0"></label>
+<label>Show<select id="bbMode"><option value="both">Digits + bits</option><option value="digits">Digits only</option><option value="bits">Bits only</option></select></label>
+<button id="bbRender">Render backbone</button><button id="bbTx">Start continuous transmission</button>
+<div id="bbGrid" class="bb" aria-label="Backbone digit towers with tunnels"></div>
+<pre id="bbOut">Backbone: render to view towers. B-code form: B·sign·digit·bit·m·tunnel-parity, e.g. B-9·0·m3·T1.</pre>
+<h2>ALPHABET EMPOWERMENT — 1 TO 9 PER LETTER</h2>
+<div id="alpha" class="alpha"></div>
+<label>Word to B-code transmission<input id="wordIn" placeholder="e.g. CONTINUITY"></label>
+<button id="wordBtn">Convert word</button>
+<pre id="alphaOut">Select a letter: A=1 … Z=26, backbone digit = digital root 1–9, each letter owns a 1–9 tower row.</pre>
+</section>
+
+<div class="grid">
+<section><h2>STUDENT MODULE 1 — LAB</h2>
+<p>Q: Which state is the single writer of authoritative state?</p>
+<label>Answer<select id="quiz"><option value="">Choose…</option><option value="plus">Principal State (+)</option><option value="minus">Representative Agent (−)</option></select></label>
+<button id="quizBtn">Check answer</button>
+<pre id="quizOut">Foundations &amp; State Table · Radius Sweep Mechanics · JSON Packet &amp; Geofence Verification</pre></section>
+
+<section><h2>EXPORT &amp; SELF-TEST</h2>
+<button id="exportBtn">Export JSON packet</button><button id="copyBtn">Copy packet</button><button id="selfBtn">Run self-test</button>
+<textarea class="out" id="exportOut" rows="9" aria-label="Exported JSON packet"></textarea>
+<pre id="selfOut">Self-test not run yet.</pre></section>
+</div>
+<p class="sub">Symbolic / educational simulation. No live satellite, server, telecom, location tracing, or external action. Bind points bind simulated model elements only. © Erik Ivan Rivera, DBA D3M13N 𖤐 CAPSULECRAFT.</p>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+let consent=false,tick=0,running=null,chain=[],tc=[],fk=[],cmdState="HOLD",sealed={},quar={},txTimer=null,txStep=0,txLog=[];
+const status=t=>{$("status").textContent="Status: "+t};
+function hash(s){let h=5381;for(const c of s)h=((h<<5)+h+c.charCodeAt(0))>>>0;return h.toString(16).padStart(8,"0")}
+function seal(kind,text){const prev=chain.length?chain[chain.length-1].hash:"GENESIS";const rec={seq:chain.length+1,kind,text,prev};rec.hash=hash(JSON.stringify(rec));chain.push(rec);renderState();return rec}
+function renderState(){$("stateOut").textContent="Command state: "+cmdState+"\nSealed record: chain length "+chain.length+(chain.length?"\nLast: #"+chain[chain.length-1].seq+" "+chain[chain.length-1].kind+" "+chain[chain.length-1].text+" ["+chain[chain.length-1].hash+"]":"")+"\nForeknowledge ledger: "+(fk.length?fk.map(f=>f.pole+": "+f.text).join(" | "):"empty")}
+/* Backbone core (mirrored by tests/backbone.test.mjs) */
+const ROW=[-9,-8,-7,-6,-5,-4,-3,-2,-1,0,1,2,3,4,5,6,7,8,9];
+const bitFor=d=>d<0?"0":d>0?"1":"01";
+const bcode=(d,m)=>"B"+(d<0?"-":d>0?"+":"0")+Math.abs(d)+"·"+bitFor(d)+"·m"+m+"·T"+(Math.abs(m)%2);
+const digitalRoot=n=>((n-1)%9)+1;
+const letterDigit=ch=>digitalRoot(ch.toUpperCase().charCodeAt(0)-64);
+function spherical(X,Y,Z){const r=Math.hypot(X,Y,Z);return{r,theta:r?Math.acos(Z/r)*180/Math.PI:0,phi:Math.atan2(Y,X)*180/Math.PI}}
+/* Scene */
+function draw(){const c=$("scene"),x=c.getContext("2d"),r=+$("radius").value;$("radiusVal").textContent=r;
+x.clearRect(0,0,1000,340);x.strokeStyle="#1e3a5f";x.lineWidth=1;
+for(let i=0;i<=1000;i+=50){x.beginPath();x.moveTo(i,180+(i-500)*.08);x.lineTo(i-200,340);x.stroke()}
+for(let j=0;j<6;j++){x.beginPath();x.moveTo(0,200+j*26);x.lineTo(1000,170+j*26);x.stroke()}
+x.strokeStyle="#ff7a90";x.beginPath();x.ellipse(500,265,r*.42,r*.11,0,0,7);x.stroke();
+x.strokeStyle="#7fe7ff";x.lineWidth=2;x.beginPath();x.arc(500,140,72,0,7);x.stroke();
+x.beginPath();x.ellipse(500,140,105,30,-.25,0,7);x.strokeStyle="#ffcf87";x.stroke();
+x.fillStyle="#7fe7ff";x.font="16px system-ui";x.fillText("TEMPLE / HEAD",445,45);x.fillText("SOURCE",300,105);
+x.fillText("PROJECTING PLANE",720,80);x.fillText("ZENITH cross-axis",470,20);
+[[650,255,"BIND POINT"],[760,285,"BIND POINT"],[420,300,"BIND BIND"]].forEach(([px,py,t])=>{
+x.beginPath();x.arc(px,py,5,0,7);x.fill();x.beginPath();x.moveTo(500,205);x.lineTo(px,py);x.strokeStyle="#7fe7ff";x.stroke();x.fillText(t,px+8,py)});
+x.fillText("Principal (+) to Representative (-) · sweep "+r+"m · "+cmdState,320,330)}
+setInterval(draw,400);draw();
+$("radius").oninput=()=>{draw();status("Radius Sweep set to "+$("radius").value+" m (simulated geofence).")};
+$("consentBtn").onclick=()=>{consent=true;status("Consent granted in-tab. Simulated telemetry may render.");seal("CONSENT","granted in-tab");renderTc()};
+$("withdrawBtn").onclick=()=>{consent=false;tc=[];fk=[];status("Consent withdrawn. In-tab trade-craft and ledger purged.");
+$("streams").textContent="S1-S5: DISABLED. Frames purged.";renderTc();renderState()};
+function coords(){return spherical(+$("cx").value||0,+$("cy").value||0,+$("cz").value||0)}
+$("convertBtn").onclick=()=>{const s=coords();$("alifeOut").textContent="Cartesian ("+$("cx").value+", "+$("cy").value+", "+$("cz").value+") -> Spherical r="+s.r.toFixed(4)+" m, theta="+s.theta.toFixed(2)+" deg, phi="+s.phi.toFixed(2)+" deg (origin-anchored, Z=zenith)"};
+function doTick(){tick++;const s=coords();
+$("syncState").textContent="SYNCED tick "+tick+" — Principal (+) mirrored to Representative (-) within "+$("radius").value+" m sweep";
+$("alifeOut").textContent="Alife tick "+tick+": observe Principal (+) -> decide NCN@Origin S_"+tick+"=f(NCN_"+tick+",Origin_"+tick+") -> act Representative (-) r="+s.r.toFixed(4)+" theta="+s.theta.toFixed(2)+" phi="+s.phi.toFixed(2)+"\nBot fleet: 6 simulated agents, generation & exchange nominal. Witness seq "+tick;
+seal("ALIFE_TICK","tick "+tick)}
+$("tickBtn").onclick=doTick;
+$("runBtn").onclick=e=>{if(running){clearInterval(running);running=null;e.target.textContent="Run loop";status("Alife loop held.")}
+else{running=setInterval(doTick,1500);e.target.textContent="Hold loop";status("Alife loop running (simulated, in-tab).")}};
+$("streamsBtn").onclick=()=>{if(!consent){$("streams").textContent="S1-S5: DISABLED — grant consent first. Fail-closed.";return}
+$("streams").textContent=[1,2,3,4,5].map(i=>"S"+i+": SIMULATED value "+(Math.sin(tick+i)*.5+.5).toFixed(3)+" · consent=true").join("\n")+"\nEP/DICOM-labelled channel: synthetic schema only, no PHI."};
+function renderTc(){$("tcOut").textContent=!consent?"Trade-Craft: hidden until consent.":
+(tc.length?tc.map(e=>e.comp+" · "+e.title+" · "+e.variable+(sealed[e.comp]?" [SEALED]":"")+(quar[e.comp]?" [QUARANTINED]":"")).join("\n"):"Trade-Craft: consent granted, no entries yet.")}
+$("tcAdd").onclick=()=>{if(!consent){$("tcOut").textContent="Trade-Craft: grant consent first. Nothing stored.";return}
+const comp=$("tcComp").value;if(sealed[comp]||quar[comp]){$("tcOut").textContent=comp+" is "+(sealed[comp]?"sealed":"quarantined")+" — entry refused.";return}
+tc.push({title:$("tcTitle").value||"Untitled symbolic entry",comp,variable:$("tcVar").value||"UNRESOLVED"});renderTc();
+seal("TRADE_CRAFT","entry added to "+comp+" (contents not logged)")};
+$("tcSeal").onclick=()=>{sealed[$("tcComp").value]=true;renderTc();seal("TRADE_CRAFT",$("tcComp").value+" sealed")};
+$("tcQuar").onclick=()=>{quar[$("tcComp").value]=true;renderTc();seal("TRADE_CRAFT",$("tcComp").value+" quarantined")};
+["ARM","SEAL","RECIPROCATE","BRIDGE","DETACH","RETURN","HOLD","STOP"].forEach(cmd=>{
+const b=document.createElement("button");b.textContent=cmd;if(cmd==="STOP")b.className="stop";
+b.onclick=()=>{cmdState=cmd==="STOP"?"HOLD (STOP — autonomy revoked)":cmd;
+if(cmd==="STOP"&&running){clearInterval(running);running=null;$("runBtn").textContent="Run loop"}
+status("State-Craft command "+cmd+" applied in-tab. State: "+cmdState);seal("COMMAND",cmd);draw()};
+$("cmds").appendChild(b)});
+$("fkAdd").onclick=()=>{const t=$("fkText").value.trim();if(!t){$("stateOut").textContent="Ledger: enter text first.";return}
+fk.push({text:t,pole:$("fkPole").value});seal("FOREKNOWLEDGE",$("fkPole").value+" entry");renderState()};
+$("verifyBtn").onclick=()=>{let ok=true,prev="GENESIS";
+for(const rec of chain){const copy={seq:rec.seq,kind:rec.kind,text:rec.text,prev:rec.prev};
+if(rec.prev!==prev||hash(JSON.stringify(copy))!==rec.hash)ok=false;prev=rec.hash}
+$("stateOut").textContent="Sealed record verify: "+(ok?"PASS":"FAIL")+" · chain length "+chain.length;
+status("Hash-chain verification "+(ok?"passed":"failed")+".")};
+/* Backbone render + transmission */
+function renderBackbone(lit){const win=Math.min(12,Math.max(1,+$("bbWindow").value||4));
+const off=Math.max(0,+$("bbOffset").value||0),mode=$("bbMode").value,g=$("bbGrid");
+g.style.gridTemplateColumns="repeat(19,1fr)";g.innerHTML="";
+for(let lvl=win-1;lvl>=0;lvl--){const m=off+lvl;
+ROW.forEach(d=>{const div=document.createElement("div");
+div.className="cell "+(d<0?"neg":d>0?"pos":"zero")+((lit&&lit.d===d&&lit.m===m)?" lit":"");
+div.title=bcode(d,m)+" tunnel T"+(m%2);
+div.textContent=mode==="digits"?(d>0?"+"+d:d):mode==="bits"?bitFor(d):(d>0?"+"+d:d)+"/"+bitFor(d);
+g.appendChild(div)})}
+$("bbOut").textContent="Backbone rendered: stacks m="+off+".."+(off+win-1)+" (window "+win+", addressing unbounded), rows -9..0 / 0..+9, tunnels through every tower, zenith z=m unit.\n"+(txLog.length?"Transmission: "+txLog.slice(-12).join("  "):"Transmission idle.")}
+$("bbRender").onclick=()=>{renderBackbone();status("Backbone rendered.")};
+$("bbMode").onchange=()=>renderBackbone();
+function txTick(){const seq=[];ROW.forEach(d=>seq.push(d));seq.push(0);
+const idx=txStep%seq.length,d=seq[idx],m=(+$("bbOffset").value||0)+Math.floor(txStep/seq.length)%Math.max(1,+$("bbWindow").value||4);
+txLog.push(bcode(d,m));txStep++;renderBackbone({d,m});
+status("Continuous transmission: "+bcode(d,m)+" (row bus -> tunnel -> fold through zero)")}
+$("bbTx").onclick=e=>{if(txTimer){clearInterval(txTimer);txTimer=null;e.target.textContent="Start continuous transmission";status("Transmission held.")}
+else{txTimer=setInterval(txTick,450);e.target.textContent="Hold transmission";status("Continuous transmission running (simulated).")}};
+/* Alphabet */
+"ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").forEach(ch=>{const b=document.createElement("button");
+b.textContent=ch+"·"+letterDigit(ch);b.setAttribute("aria-label","Letter "+ch+" backbone digit "+letterDigit(ch));
+b.onclick=()=>{const v=ch.charCodeAt(0)-64,dg=letterDigit(ch);
+$("alphaOut").textContent=ch+" = "+v+" -> backbone digit "+dg+" · 1-9 tower row: "+[1,2,3,4,5,6,7,8,9].map(n=>n===dg?"["+n+"]":n).join(" ")+"\nLetter B-code: B·"+ch+dg+"·1·m"+(+$("bbOffset").value||0)};
+$("alpha").appendChild(b)});
+$("wordBtn").onclick=()=>{const w=($("wordIn").value||"").toUpperCase().replace(/[^A-Z]/g,"");
+if(!w){$("alphaOut").textContent="Enter a word (letters A-Z) first.";return}
+const off=+$("bbOffset").value||0;
+$("alphaOut").textContent=w+" -> "+w.split("").map((ch,i)=>"B·"+ch+letterDigit(ch)+"·1·m"+(off+i)).join("  ")+"\nDigital-root sum: "+digitalRoot(w.split("").reduce((a,ch)=>a+letterDigit(ch),0))};
+$("quizBtn").onclick=()=>{$("quizOut").textContent=$("quiz").value==="plus"?
+"Correct: Principal State (+) is the single writer; Representative Agent (-) mirrors.":
+"Not yet: Principal State (+) writes, Representative Agent (-) mirrors. Try again."};
+function packet(){const s=coords();return{schema:"capsulecraft.temple-head.dual-state.v0.1",data_state:"SIMULATED",
+external_actions_enabled:false,master:"Erik Ivan Rivera · R01L 4179 / SELF-4179",command_state:cmdState,
+consent_granted:consent,principal_state:{polarity:"+",radius_sweep_m:+$("radius").value,
+spherical:{r:+s.r.toFixed(4),theta_deg:+s.theta.toFixed(2),phi_deg:+s.phi.toFixed(2)}},
+representative_agent:{polarity:"-",realm:"subzero_shadow",sub_assets:["imprinting","identity_core","behavioral_model","witness_model"]},
+alife:{tick,equation:"S_t = f(NCN_t, Origin_t)"},
+backbone:{rows:["-9..0","0..+9"],stack_offset:+$("bbOffset").value||0,stack_window:+$("bbWindow").value||4,
+transmission_tail:txLog.slice(-12)},sealed_record_length:chain.length}}
+$("exportBtn").onclick=()=>{$("exportOut").value=JSON.stringify(packet(),null,2);status("JSON packet exported to the text box. Nothing sent.")};
+$("copyBtn").onclick=async()=>{if(!$("exportOut").value)$("exportBtn").click();
+try{await navigator.clipboard.writeText($("exportOut").value);status("Packet copied.")}
+catch(e){$("exportOut").select();status("Clipboard unavailable — packet text selected for manual copy.")}};
+$("selfBtn").onclick=()=>{const before=tick;doTick();renderBackbone();$("exportBtn").click();
+const codes=new Set();for(let m=0;m<5;m++)ROW.forEach(d=>codes.add(bcode(d,m)));
+const checks=[["alife tick advanced",tick===before+1],["row bounds -9..+9",ROW[0]===-9&&ROW[18]===9&&ROW.length===19],
+["zero bit 0/1",bitFor(0)==="01"&&bitFor(-9)==="0"&&bitFor(9)==="1"],
+["B-codes unique across stacks",codes.size===95],["alphabet roots A=1 Z=8",letterDigit("A")===1&&letterDigit("Z")===8],
+["spherical zenith theta 0",Math.abs(spherical(0,0,1.778).theta)<1e-9],
+["export JSON valid",!!JSON.parse($("exportOut").value)],["hash chain present",chain.length>0],
+["external actions off",packet().external_actions_enabled===false]];
+$("selfOut").textContent=checks.map(c=>(c[1]?"PASS ":"FAIL ")+c[0]).join("\n")+
+"\n"+checks.filter(c=>c[1]).length+"/"+checks.length+" PASS"};
+renderBackbone();renderState();
+</script></body></html>
